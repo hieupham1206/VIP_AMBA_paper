@@ -1,0 +1,61 @@
+B1: stall cycles of axi_rs (input of the Xilinx crossbar, SoC 2), amba_xil_soc_perf_test
+
+seed  ok  cycles  stall(VCD)  stall(monitor)  stall%  published%  id_rule  id_rule_at_limit  limit  own_dest  target_addr  target_w  pipeline  w_before_aw  resp
+   1  ok    4692        3968            3968   84.57        84.6  1874  410  563  660  0  255  109  97  0
+   2  ok    4431        3718            3718   83.91        83.9  2389  332  340  210  0  234  113  100  0
+   3  ok    4544        3844            3844   84.60        84.6  2595  348  235  205  0  218  127  116  0
+   4  ok    4480        3780            3780   84.38        84.4  2021  297  424  414  0  394  112  118  0
+   5  ok    4757        4072            4072   85.60        85.6  2318  371  487  407  0  274  112  103  0
+   6  ok    4395        3653            3653   83.12        83.1  2149  391  237  283  0  337  131  125  0
+   7  ok    4325        3439            3439   79.51        79.5  1946  440  222  245  0  329  126  131  0
+   8  ok    4334        3619            3619   83.50        83.5  2105  347  343  370  0  224  122  108  0
+   9  ok    4701        3934            3934   83.68        83.7  2304  370  416  353  0  281  109  101  0
+  10  ok    4688        3912            3912   83.45        83.4  2441  359  275  326  0  263  129  119  0
+
+All seeds: 37939 stall cycles at axi_rs; cause of each stall cycle (one cause per cycle, the first of the list that applies to one of its stalled channels):
+  id_rule             22142   58.4%  address waits, only transactions to the other output in flight, below the acceptance limit
+  id_rule_at_limit     3665    9.7%  address waits, transactions to the other output in flight, at the acceptance limit
+  limit                3542    9.3%  address waits, transactions to its own output in flight, at the acceptance limit
+  own_dest             3473    9.2%  address waits, transactions to its own output in flight, below the limit
+  target_w             2809    7.4%  write data waits, its output does not accept the data
+  pipeline             1190    3.1%  address or data waits, nothing in flight, output free (crossbar latency)
+  w_before_aw          1118    2.9%  write data waits for its address to be accepted
+
+AR stall cycles at axi_rs: 21681
+  id_rule           to axi_m00    9971   46.0%
+  id_rule           to axi_m01    3625   16.7%
+  own_dest          to axi_m01    2279   10.5%
+  id_rule_at_limit  to axi_m00    1590    7.3%
+  limit             to axi_m01    1326    6.1%
+  limit             to axi_m00     930    4.3%
+  id_rule_at_limit  to axi_m01     556    2.6%
+  pipeline          to axi_m00     553    2.6%
+  pipeline          to axi_m01     510    2.4%
+  own_dest          to axi_m00     321    1.5%
+  pipeline          to decerr       20    0.1%
+AW stall cycles at axi_rs: 16972
+  id_rule           to axi_m00    7826   46.1%
+  id_rule           to axi_m01    3105   18.3%
+  own_dest          to axi_m01    1854   10.9%
+  id_rule_at_limit  to axi_m00    1115    6.6%
+  limit             to axi_m01     995    5.9%
+  pipeline          to axi_m00     603    3.6%
+  pipeline          to axi_m01     506    3.0%
+  id_rule_at_limit  to axi_m01     404    2.4%
+  limit             to axi_m00     291    1.7%
+  own_dest          to axi_m00     253    1.5%
+  pipeline          to decerr       20    0.1%
+W stall cycles at axi_rs: 22855
+  target_w          to axi_m01   15306   67.0%
+  w_before_aw       to -          6807   29.8%
+  target_w          to axi_m00     742    3.2%
+
+Cycles with accepted transactions to both outputs in flight: reads 0, writes 0
+ID-rule cycles (below or at the limit) of a read address to axi_m00 with no read transaction on axi_m00: 11561 of 11561
+ID-rule cycles (below or at the limit) of a read address to axi_m01 with no read transaction on axi_m01: 4181 of 4181
+ID-rule cycles (below or at the limit) of a write address to axi_m00 with no write transaction on axi_m00: 8941 of 8941
+ID-rule cycles (below or at the limit) of a write address to axi_m01 with no write transaction on axi_m01: 3509 of 3509
+read addresses to axi_m00 that waited at axi_rs: 995, 13365 waiting cycles (id_rule 74.6%, id_rule_at_limit 11.9%, limit 7.0%, own_dest 2.4%, pipeline 4.1%)
+read addresses to axi_m01 that waited at axi_rs: 1005, 8296 waiting cycles (id_rule 43.7%, id_rule_at_limit 6.7%, limit 16.0%, own_dest 27.5%, pipeline 6.1%)
+write addresses to axi_m00 that waited at axi_rs: 894, 10088 waiting cycles (id_rule 77.6%, id_rule_at_limit 11.1%, limit 2.9%, own_dest 2.5%, pipeline 6.0%)
+write addresses to axi_m01 that waited at axi_rs: 910, 6864 waiting cycles (id_rule 45.2%, id_rule_at_limit 5.9%, limit 14.5%, own_dest 27.0%, pipeline 7.4%)

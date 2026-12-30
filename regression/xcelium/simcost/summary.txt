@@ -1,0 +1,21 @@
+apb  full             cpu   13.67 s (runs 15.42/16.14/16.07/15.52/15.52, startup 1.85)  100.0% of full
+apb  no SVA           cpu   13.20 s (runs 15.01/14.90/15.01/15.00/15.10, startup 1.81)   96.6% of full
+apb  no checker       cpu   12.84 s (runs 14.21/14.82/14.79/14.62/14.68, startup 1.85)   93.9% of full
+apb  no scoreboard    cpu   13.52 s (runs 15.61/15.22/15.19/15.47/15.37, startup 1.85)   98.9% of full
+apb  no coverage      cpu   13.99 s (runs 15.85/15.63/15.87/15.63/15.84, startup 1.85)  102.4% of full
+apb  no perf monitor  cpu   13.83 s (runs 15.68/15.23/15.69/15.42/15.96, startup 1.85)  101.2% of full
+apb  agents only      cpu   11.93 s (runs 14.50/13.68/13.74/13.72/14.10, startup 1.81)   87.3% of full
+ahb  full             cpu   19.25 s (runs 20.95/21.10/21.50/21.07/21.46, startup 1.85)  100.0% of full
+ahb  no SVA           cpu   18.76 s (runs 20.80/20.60/20.60/20.36/20.32, startup 1.84)   97.4% of full
+ahb  no checker       cpu   17.32 s (runs 18.96/19.17/19.50/19.29/18.95, startup 1.85)   90.0% of full
+ahb  no scoreboard    cpu   18.80 s (runs 20.67/20.94/20.06/20.65/20.08, startup 1.85)   97.6% of full
+ahb  no coverage      cpu   19.02 s (runs 20.86/20.77/20.91/21.26/20.86, startup 1.85)   98.8% of full
+ahb  no perf monitor  cpu   19.14 s (runs 21.42/20.90/21.21/20.72/20.99, startup 1.85)   99.4% of full
+ahb  agents only      cpu   16.86 s (runs 18.08/18.70/18.90/18.54/18.75, startup 1.84)   87.5% of full
+axi  full             cpu    9.42 s (runs 11.39/11.14/11.51/11.19/11.27, startup 1.85)  100.0% of full
+axi  no SVA           cpu    8.85 s (runs 10.83/10.74/10.86/10.66/10.69, startup 1.89)   93.9% of full
+axi  no checker       cpu    6.57 s (runs 8.46/8.42/8.40/8.94/8.36, startup 1.85)   69.8% of full
+axi  no scoreboard    cpu    9.36 s (runs 11.26/11.35/10.95/11.04/11.21, startup 1.85)   99.4% of full
+axi  no coverage      cpu    9.33 s (runs 11.12/11.18/11.06/11.30/11.55, startup 1.85)   99.0% of full
+axi  no perf monitor  cpu    8.93 s (runs 10.78/11.21/10.92/10.69/10.68, startup 1.85)   94.8% of full
+axi  agents only      cpu    6.16 s (runs 8.05/7.99/8.24/8.22/7.91, startup 1.89)   65.4% of full

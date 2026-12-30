@@ -1,0 +1,8 @@
+# Cau hinh coverage cho cac bo test RTL; xrun_lib.py them mot dong
+# "select_coverage -bef -module <DUT>" cho moi module cua DUT.
+set_statement_scoring
+set_branch_scoring
+set_assign_scoring
+set_expr_scoring -all
+set_expr_coverable_operators -all
+set_fsm_arc_scoring

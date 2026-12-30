@@ -1,0 +1,373 @@
+So lieu cua bai bao (Xcelium): 95 muc, 0 muc thieu du lieu
+Dau * : khac bai bao; dau ! : thieu du lieu. Hieu theo cap seed ghi kem khoang tin cay 95%.
+
+== V-C Kiem tra dung sai
+    so phep kiem tra end-to-end trong 20 lan chay / loi
+       bai bao : 535,192 / 0
+       do duoc : 535,192 / 0
+    so lan chay hieu nang co loi UVM (moi thi nghiem)
+       bai bao : 0
+       do duoc : 0
+    loi chen o muc he thong: PSTRB bi ep ve 0
+       bai bao : SYS_SLV_RDATA
+       do duoc : SYS_SLV_RDATA
+    loi chen o muc he thong: PWDATA sai
+       bai bao : SYS_SLV_RDATA
+       do duoc : SYS_SLV_RDATA
+    loi chen o muc he thong: dao bit dia chi AW
+       bai bao : SYS_ROUTE SYS_WR_LOST
+       do duoc : SYS_ROUTE SYS_WR_LOST
+    loi chen o muc he thong: HRDATA sai
+       bai bao : SYS_RDATA
+       do duoc : SYS_RDATA
+    loi chen o muc he thong: hai PSELx
+       bai bao : APB_PSEL_ONEHOT SYS_ROUTE
+       do duoc : APB_PSEL_ONEHOT SYS_ROUTE
+
+== IV-C Kiem dinh bo dem
+    phep do bus khop phep do tham chieu
+       bai bao : 81 / 81
+       do duoc : 81 / 81
+    phep so voi cong thuc
+       bai bao : 80 / 80
+       do duoc : 80 / 80
+    CPU tiet kiem khi bo bo do hieu nang, APB (%, trong bai: nhieu nhat 5.2)
+       bai bao : xem khoang
+       do duoc : -1.2
+    CPU tiet kiem khi bo bo do hieu nang, AHB (%, trong bai: nhieu nhat 5.2)
+       bai bao : xem khoang
+       do duoc : 0.6
+    CPU tiet kiem khi bo bo do hieu nang, AXI (%, trong bai: nhieu nhat 5.2)
+       bai bao : xem khoang
+       do duoc : 5.2
+
+== V-A Cau hinh
+    do dai lan chay, chu ky (min - max, 20 lan chay goc)
+       bai bao : 4,193 - 10,304
+       do duoc : 4,193 - 10,304
+
+== Bang III (bandwidth | busy | stall | write lat | read lat | L)
+    SoC 1 cpu0
+       bai bao : 113.2 | 23.4 | 31.3+-2.6 | 16.8 | 22.4 | 0.85
+       do duoc : 113.2 | 23.4 | 31.3+-2.6 | 16.8 | 22.4 | 0.85
+    SoC 1 axi_mem
+       bai bao : 223.6 | 35.4 | 11.2+-0.9 | 15.9 | 21.7 | 1.60
+       do duoc : 223.6 | 35.4 | 11.2+-0.9 | 15.9 | 21.7 | 1.60
+    SoC 1 dma
+       bai bao : 46.2 | 11.6 | 84.3+-0.8 | 8.3 | 8.3 | 0.96
+       do duoc : 46.2 | 11.6 | 84.3+-0.8 | 8.3 | 8.3 | 0.96
+    SoC 1 ahb_m01
+       bai bao : 30.6 | 7.6 | 84.2+-0.8 | 12.0 | 12.0 | 0.92
+       do duoc : 30.6 | 7.6 | 84.2+-0.8 | 12.0 | 12.0 | 0.92
+    SoC 1 apb_bus
+       bai bao : 30.6 | 23.0 | 7.7+-0.9 | 2.0 | 2.0 | 0.15
+       do duoc : 30.6 | 23.0 | 7.7+-0.9 | 2.0 | 2.0 | 0.15
+    SoC 2 cpu0
+       bai bao : 237.9 | 51.4 | 62.4+-1.2 | 35.2 | 37.8 | 3.07
+       do duoc : 237.9 | 51.4 | 62.4+-1.2 | 35.2 | 37.8 | 3.07
+    SoC 2 axi_rs
+       bai bao : 237.9 | 50.5 | 83.4+-1.3 | 24.1 | 24.7 | 2.05
+       do duoc : 237.9 | 50.5 | 83.4+-1.3 | 24.1 | 24.7 | 2.05
+    SoC 2 axi_m00
+       bai bao : 110.5 | 25.3 | 6.8+-0.5 | 15.6 | 14.3 | 0.61
+       do duoc : 110.5 | 25.3 | 6.8+-0.5 | 15.6 | 14.3 | 0.61
+    SoC 2 axi_m01
+       bai bao : 127.0 | 31.8 | 59.5+-4.3 | 16.1 | 17.0 | 0.70
+       do duoc : 127.0 | 31.8 | 59.5+-4.3 | 16.1 | 17.0 | 0.70
+
+== V-D So lieu tung bus
+    SD lon nhat cua stall tren moi bus
+       bai bao : 4.3
+       do duoc : 4.3
+    bus stall nhieu nhat moi seed, SoC 1
+       bai bao : dma x10
+       do duoc : dma x10
+    bus stall nhieu nhat moi seed, SoC 2
+       bai bao : axi_rs x10
+       do duoc : axi_rs x10
+
+== V-E Case 1, bang IV (lat APB | lat AHB | dD | peak | stall dma)
+    S=3, wait 0
+       bai bao : 1.0 | 11.0 | 10.0 | 35.0+-0.4 | 83.0+-0.8
+       do duoc : 1.0 | 11.0 | 10.0 | 35.0+-0.4 | 83.0+-0.8
+    S=3, wait 0-2
+       bai bao : 1.5 | 11.5 | 10.0 | 34.0+-0.4 | 83.7+-0.9
+       do duoc : 1.5 | 11.5 | 10.0 | 34.0+-0.4 | 83.7+-0.9
+    S=3, wait 0-4
+       bai bao : 2.0 | 12.0 | 10.0 | 32.9+-0.8 | 84.3+-0.8
+       do duoc : 2.0 | 12.0 | 10.0 | 32.9+-0.8 | 84.3+-0.8
+    S=3, wait 0-8
+       bai bao : 3.1 | 13.1 | 10.0 | 31.6+-0.8 | 85.5+-0.9
+       do duoc : 3.1 | 13.1 | 10.0 | 31.6+-0.8 | 85.5+-0.9
+    S=4, wait 0
+       bai bao : 1.0 | 13.0 | 12.0 | 30.0+-0.4 | 85.4+-0.7
+       do duoc : 1.0 | 13.0 | 12.0 | 30.0+-0.4 | 85.4+-0.7
+    S=5, wait 0
+       bai bao : 1.0 | 15.0 | 14.0 | 26.2+-0.2 | 87.2+-0.7
+       do duoc : 1.0 | 15.0 | 14.0 | 26.2+-0.2 | 87.2+-0.7
+    S=6, wait 0
+       bai bao : 1.0 | 17.0 | 16.0 | 23.1+-0.2 | 88.6+-0.6
+       do duoc : 1.0 | 17.0 | 16.0 | 23.1+-0.2 | 88.6+-0.6
+
+== V-E Case 1
+    dD/D cua bridge o cau hinh goc
+       bai bao : 83%
+       do duoc : 83%
+    rho cua dma
+       bai bao : 0.96
+       do duoc : 0.96
+    stall dma, wait 0-4 -> 0 (diem %)
+       bai bao : -1.3 (-1.4 to -1.2)
+       do duoc : -1.3 (-1.4 to -1.2)
+    peak ahb_m01, wait 0-4 -> 0 (MB/s)
+       bai bao : +2.0 (+1.4 to +2.7)
+       do duoc : +2.0 (+1.4 to +2.7)
+    S=3: moi transaction mat dung 2S+5 chu ky
+       bai bao : dung 11
+       do duoc : dung 11
+    S=4: moi transaction mat dung 2S+5 chu ky
+       bai bao : dung 13
+       do duoc : dung 13
+    S=5: moi transaction mat dung 2S+5 chu ky
+       bai bao : dung 15
+       do duoc : dung 15
+    S=6: moi transaction mat dung 2S+5 chu ky
+       bai bao : dung 17
+       do duoc : dung 17
+    peak / gioi han 400/(2S+5), S=3..6 (%)
+       bai bao : 96.1 - 98.1
+       do duoc : 96.1 - 98.1
+
+== V-F Case 2, bang V (stall axi_rs | write | read | L | trong crossbar w/r | peak cpu0)
+    gioi han 2
+       bai bao : 83.4+-1.3 | 35.2 | 37.8 | 3.07 | 8.3 / 9.0 | 278+-10
+       do duoc : 83.4+-1.3 | 35.2 | 37.8 | 3.07 | 8.3 / 9.0 | 278+-10
+    gioi han 4
+       bai bao : 81.7+-1.6 | 35.1 | 37.7 | 3.07 | 8.3 / 9.1 | 278+-10
+       do duoc : 81.7+-1.6 | 35.1 | 37.7 | 3.07 | 8.3 / 9.1 | 278+-10
+    gioi han 8
+       bai bao : 81.7+-1.6 | 35.1 | 37.7 | 3.07 | 8.3 / 9.1 | 278+-10
+       do duoc : 81.7+-1.6 | 35.1 | 37.7 | 3.07 | 8.3 / 9.1 | 278+-10
+    chi axi_mem
+       bai bao : 40.4+-2.4 | 21.6 | 20.0 | 2.58 | 0.8 / 0.9 | 442+-24
+       do duoc : 40.4+-2.4 | 21.6 | 20.0 | 2.58 | 0.8 / 0.9 | 442+-24
+    chi ahb_mem
+       bai bao : 93.9+-1.0 | 58.1 | 75.0 | 3.55 | 31.1 / 32.2 | 167+-3
+       do duoc : 93.9+-1.0 | 58.1 | 75.0 | 3.55 | 31.1 / 32.2 | 167+-3
+
+== V-F Case 2
+    latency cpu0 - axi_rs, wr
+       bai bao : 11.0
+       do duoc : 11.0
+    latency cpu0 - axi_rs, rd
+       bai bao : 13.1
+       do duoc : 13.1
+    rho cua cpu0 (L/4)
+       bai bao : 0.77
+       do duoc : 0.77
+    outstanding lon nhat o axi_m01, moi seed
+       bai bao : 1
+       do duoc : 1
+    stall axi_rs, gioi han 2 -> 4
+       bai bao : -1.7 (-2.2 to -1.2)
+       do duoc : -1.7 (-2.2 to -1.2)
+    latency cpu0, gioi han 2 -> 4
+       bai bao : -0.1 (-0.2 to +0.1)
+       do duoc : -0.1 (-0.2 to +0.1)
+    stall axi_rs, gioi han 4 -> 8
+       bai bao : +0.0 (+0.0 to +0.0)
+       do duoc : +0.0 (+0.0 to +0.0)
+    stall axi_rs, hai dich -> chi axi_mem
+       bai bao : -43.0 (-45.4 to -40.6)
+       do duoc : -43.0 (-45.4 to -40.6)
+    latency cpu0, hai dich -> chi axi_mem, wr
+       bai bao : -39%
+       do duoc : -39%
+    latency cpu0, hai dich -> chi axi_mem, rd
+       bai bao : -47%
+       do duoc : -47%
+    bandwidth cpu0, hai dich -> chi axi_mem
+       bai bao : 238 -> 331, +39%
+       do duoc : 238 -> 331, +39%
+    stall dem tu VCD = dem boi monitor (so seed)
+       bai bao : 10 / 10
+       do duoc : 10 / 10
+    tong so chu ky stall cua axi_rs
+       bai bao : 37,986
+       do duoc : 37,986
+    do luat ID (trong do dang o gioi han)
+       bai bao : 67.6% (9.1%)
+       do duoc : 67.6% (9.1%)
+    cho dau ra cua chinh no
+       bai bao : 26.4%
+       do duoc : 26.4%
+    pipeline cua crossbar hoac dia chi cua chinh no
+       bai bao : 6.0%
+       do duoc : 6.0%
+    chu ky co transaction toi ca hai dau ra (doc, ghi)
+       bai bao : 0, 0
+       do duoc : 0, 0
+    chu ky luat ID ma dau ra cua no dang ranh
+       bai bao : tat ca
+       do duoc : tat ca
+
+== V-G Case 3
+    latency ghi cpu0, tre bo nho 0 -> 0-16
+       bai bao : +10.3 (+10.1 to +10.5)
+       do duoc : +10.3 (+10.1 to +10.5)
+    stall cpu0, tre bo nho 0 -> 0-16
+       bai bao : -0.4 (-1.0 to +0.1)
+       do duoc : -0.4 (-1.0 to +0.1)
+    stall cpu0, S_THREADS 2 -> 16 (4 stream)
+       bai bao : -1.8 (-2.4 to -1.3)
+       do duoc : -1.8 (-2.4 to -1.3)
+    latency doc cpu0, S_THREADS 2 -> 16
+       bai bao : +1.0 (+0.7 to +1.4)
+       do duoc : +1.0 (+0.7 to +1.4)
+    peak axi_mem, S_THREADS 2 -> 16
+       bai bao : +1 (-3 to +5)
+       do duoc : +1 (-3 to +5)
+    peak axi_mem, M_ISSUE 4 -> 16 (8 stream)
+       bai bao : +0.7 (-2.3 to +3.6)
+       do duoc : +0.7 (-2.3 to +3.6)
+    peak axi_mem, 1 -> 4 stream (lan)
+       bai bao : 2.5
+       do duoc : 2.5
+    peak axi_mem, 4 -> 8 va 8 -> 16 stream
+       bai bao : +5%, +1%
+       do duoc : +5%, +1%
+    latency doc cpu0, 4 -> 8 stream
+       bai bao : +13%
+       do duoc : +13%
+    peak axi_mem voi 8 stream / 800 MB/s
+       bai bao : 81%
+       do duoc : 81%
+    hinh 3, 1 stream: peak axi_mem | latency doc cpu0
+       bai bao : hinh 3
+       do duoc : 248.7+-10.0 | 15.6+-0.3
+    hinh 3, 2 stream: peak axi_mem | latency doc cpu0
+       bai bao : hinh 3
+       do duoc : 431.4+-16.6 | 17.7+-0.4
+    hinh 3, 4 stream: peak axi_mem | latency doc cpu0
+       bai bao : hinh 3
+       do duoc : 618.0+-12.0 | 22.4+-1.0
+    hinh 3, 8 stream: peak axi_mem | latency doc cpu0
+       bai bao : hinh 3
+       do duoc : 646.8+-8.9 | 25.2+-1.8
+    hinh 3, 16 stream: peak axi_mem | latency doc cpu0
+       bai bao : hinh 3
+       do duoc : 654.7+-9.4 | 26.7+-1.8
+    stall cpu0 khi cpu1 nghi
+       bai bao : 20.3
+       do duoc : 20.3
+    stall cpu0, cho cpu1 nghi
+       bai bao : -11.1 (-11.8 to -10.3)
+       do duoc : -11.1 (-11.8 to -10.3)
+    latency doc cpu0, cho cpu1 nghi
+       bai bao : -5.9 (-6.5 to -5.4)
+       do duoc : -5.9 (-6.5 to -5.4)
+    dia chi cho o dau vao crossbar, ghi / doc (cpu1 nghi)
+       bai bao : 5.6 / 4.3
+       do duoc : 5.6 / 4.3
+    stall cpu0: qua crossbar -> noi thang
+       bai bao : 20.2 -> 3.3
+       do duoc : 20.2 -> 3.3
+    hieu stall
+       bai bao : -16.9 (-17.9 to -15.8)
+       do duoc : -16.9 (-17.9 to -15.8)
+    hieu peak cpu0
+       bai bao : +97 (+85 to +110)
+       do duoc : +97 (+85 to +110)
+    dia chi cho khi noi thang, ghi / doc
+       bai bao : 0.0 / 0.0
+       do duoc : 0.0 / 0.0
+    so dia chi da phan loai
+       bai bao : 3,782
+       do duoc : 3,782
+    doc: cho = 3 tang + gioi han ID
+       bai bao : 4.4 = 3.0 + 1.4
+       do duoc : 4.4 = 3.0 + 1.4
+    ghi: cho = 3 tang + gioi han ID + burst truoc
+       bai bao : 5.6 = 3.0 + 1.1 + 1.5
+       do duoc : 5.6 = 3.0 + 1.1 + 1.5
+    chu ky cho khong giai thich duoc (doc, ghi)
+       bai bao : 0.0, 0.0
+       do duoc : 0.0, 0.0
+
+== V-I Thiet ke ben thu ba
+    regression pass / tong
+       bai bao : 364 / 364
+       do duoc : 364 / 364
+    test RTL ma nguon mo / vendor IP
+       bai bao : 131 / 85
+       do duoc : 131 / 85
+    lan chay khai bao loi va phat hien du
+       bai bao : 74
+       do duoc : 74
+    loi don diem da chen / phat hien
+       bai bao : 20 / 20
+       do duoc : 20 / 20
+
+-- bang VI, E_ahb_slave_yadav
+   ahb_slave_yadav_phase_bug_test                 PASS  SCB_DATA_MISMATCH
+   ahb_slave_yadav_pipeline_crosstalk_test        PASS  SCB_DATA_MISMATCH
+   ahb_slave_yadav_regmap_test                    PASS  SCB_DATA_MISMATCH
+
+-- bang VI, E_apb_slave_dutt
+   apb_slave_dutt_invalid_addr_test               PASS  PSLVERR_OUTSIDE_ACCESS
+   apb_slave_dutt_protocol_error_test             PASS  PENABLE_SETUP_DEASSERT
+
+-- bang VI, E_apb_uart_patra
+   apb_uart_patra_slverr_oob_test                 PASS  PSLVERR_BEFORE_PREADY PSLVERR_OUTSIDE_ACCESS
+
+-- bang VI, E_axi_ram_buggy
+   axi_ram_buggy_corruption_test                  PASS  R_SAME_CYCLE_AR SCB_FAIL
+   axi_ram_buggy_wstrb_test                       PASS  R_SAME_CYCLE_AR SCB_FAIL
+   axi_ram_buggy_slverr_test                      PASS  SCB_RESP
+   axi_ram_buggy_burst_test                       PASS  R_SAME_CYCLE_AR
+   axi_ram_buggy_bvalid_drop_test                 PASS  B_RESP_TIMEOUT B_STABLE R_SAME_CYCLE_AR
+
+-- bang VI, ahb_memory_roalogic
+   ahb_memory_incr_offset_test                    PASS  SCB_DATA_MISMATCH
+   ahb_memory_wrap_size_test                      PASS  SCB_DATA_MISMATCH
+   ahb_memory_busy_test                           PASS  SCB_DATA_MISMATCH
+   ahb_memory_vip_rand_test                       PASS  SCB_DATA_MISMATCH
+   ahb_memory_vip_stress_test                     PASS  SCB_DATA_MISMATCH
+
+-- bang VI, ahb_sram_roalogic
+   ahb_sram_burst_wrap_test                       PASS  SCB_DATA_MISMATCH
+   ahb_sram_incr_offset_test                      PASS  SCB_DATA_MISMATCH
+   ahb_sram_wrap_size_test                        PASS  SCB_DATA_MISMATCH
+   ahb_sram_busy_test                             PASS  SCB_DATA_MISMATCH
+   ahb_sram_vip_rand_test                         PASS  SCB_DATA_MISMATCH
+   ahb_sram_vip_stress_test                       PASS  SCB_DATA_MISMATCH
+
+-- bang VI, ahb_to_apb_roalogic
+   ahb_to_apb_roalogic_subword_lane_test          PASS  SCB_DATA_MISMATCH
+
+-- bang VI, ahb_to_apb_shalan
+   ahb_to_apb_ready_idle_test                     PASS  PADDR_STABLE_IN_ACCESS PWDATA_STABLE_IN_ACCESS SCB_DATA_MISMATCH
+
+-- bang VI, axi_crossbar_forencich
+   axi_crossbar_decerr_burst_write_test           PASS  B_BEFORE_WLAST
+   axi_crossbar_decerr_lockup_test                PASS  AR_TIMEOUT
+   axi_crossbar_interleave_test                   PASS  AR_TIMEOUT RID_MATCH SCB_FAIL
+
+-- bang VI, axi_ram_forencich
+   axi_ram_wrap_test                              PASS  SCB_FAIL
+
+-- bang VI, axi_to_ahb_kasugano
+   axi_to_ahb_w_before_aw_test                    PASS  B_RESP_TIMEOUT
+   axi_to_ahb_wr_rd_overlap_test                  PASS  R_RESP_TIMEOUT
+   axi_to_ahb_unaligned_test                      PASS  ALIGNMENT
+   axi_to_ahb_fixed_burst_test                    PASS  RLAST_POSITION SCB_FAIL
+   axi_to_ahb_concurrent_wr_burst_test            PASS  B_RESP_TIMEOUT
+   axi_to_ahb_burst_wait_test                     PASS  RLAST_NOT_EARLY R_RESP_TIMEOUT
+   axi_to_ahb_wvalid_gap_test                     PASS  B_RESP_TIMEOUT
+
+-- bang VI, axi_to_apb_zipcpu
+   axi_to_apb_first_rw_test                       PASS  B_RESP_TIMEOUT
+   axi_to_apb_pstrb_read_test                     PASS  PSTRB_READ_ZERO
+
+-- bang VI, axil_ram_forencich
+   axil_ram_same_cycle_test                       PASS  B_SAME_CYCLE_AW B_SAME_CYCLE_WLAST R_SAME_CYCLE_AR

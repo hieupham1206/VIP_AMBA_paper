@@ -1,0 +1,20 @@
+C1: waiting cycles of the cpu0 addresses at the input of the crossbar (cpu1 idle), counted from
+the state of the crossbar RTL in every waiting cycle, seeds 1,2,3,4,5,6,7,8,9,10
+
+read addresses: 2000, mean wait 4.355 cycles, minimum 3, exactly 3 cycles: 1506 (75.3%)
+  fixed decode + arbitration + registered ready   3.000 cycles per address
+  decoder blocked in IDLE (third ID in flight)     1.355  (494 addresses, max transactions at the input 4)
+  request waits for the output                     0.000  (output still routes the previous write burst 0.000, M_ISSUE reached 0.000, other 0.000)
+  other                                            0.000
+  addresses not following decode-request-grant-ready: 0
+  distribution of the wait (cycles: addresses): 3: 1506, 4: 75, 5: 72, 6: 51, 7: 42, 8: 45, 9: 38, 10: 39, 11: 13, 12: 32, 13: 22, 14: 23, 15: 15, 16: 6, 17: 8, 18: 6, 19: 3, 20: 2, 21: 1, 22: 1
+
+write addresses: 1782, mean wait 5.605 cycles, minimum 3, exactly 3 cycles: 967 (54.3%)
+  fixed decode + arbitration + registered ready   3.000 cycles per address
+  decoder blocked in IDLE (third ID in flight)     1.107  (443 addresses, max transactions at the input 4)
+  request waits for the output                     1.499  (output still routes the previous write burst 1.499, M_ISSUE reached 0.000, other 0.000)
+  write command waits for the input data path      0.000  (previous burst still entering: 0.000)
+  other                                            0.000
+  addresses not following decode-request-grant-ready: 0
+  distribution of the wait (cycles: addresses): 3: 967, 4: 94, 5: 80, 6: 70, 7: 86, 8: 84, 9: 81, 10: 71, 11: 76, 12: 53, 13: 46, 14: 29, 15: 24, 16: 14, 17: 7
+
