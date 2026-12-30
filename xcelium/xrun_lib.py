@@ -112,8 +112,9 @@ def modules_of(files):
     return names
 
 
-# '0, '1, "integer unsigned" va $error chi co trong SystemVerilog
-SV_IN_V = re.compile(r"(?<![\w'])'[01]\b|\binteger\s+unsigned\b|\$(?:error|warning|info|fatal)\b")
+# '0, '1, "integer unsigned" va $error chi co trong SystemVerilog; file IP ma hoa (`pragma protect)
+# khong doc duoc noi dung nen luon compile theo SystemVerilog
+SV_IN_V = re.compile(r"`pragma\s+protect\b|(?<![\w'])'[01]\b|\binteger\s+unsigned\b|\$(?:error|warning|info|fatal)\b")
 
 
 class Bench:
