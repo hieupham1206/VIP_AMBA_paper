@@ -116,6 +116,7 @@ for e in $EXPS; do
 done
 step 4_b1 true xcelium/run_paper_exp.py b1 --seeds "$SEEDS" --jobs "$J"
 step 4_c1 true xcelium/run_paper_exp.py c1 --seeds "$SEEDS" --jobs "$J"
+step 4_rb true xcelium/run_rb_stall.py --seeds "$SEEDS"
 
 F="xcelium/run_fault_injection.py --jobs $J"; [ $QUICK = 1 ] && F="$F --only F01,F18"
 step 5_fault "! grep -qE 'SIM_ERROR|COMPILE_ERROR|EDIT_NOT_FOUND' '$O/fault_injection/results.csv'" $F

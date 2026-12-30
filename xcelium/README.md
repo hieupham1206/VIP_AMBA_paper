@@ -58,6 +58,7 @@ Cũng có thể chạy riêng từng phần:
 | `run_perf_validation.py` | so bộ đo hiệu năng với phép đo tham chiếu từ VCD, 81 phép đo | `perfval/summary.txt` |
 | `run_perf_stats.py --jobs 8` | 10 thí nghiệm hiệu năng trên hai SoC, 10 seed | `perfstats/` |
 | `run_paper_exp.py b1`, `run_paper_exp.py c1` | nguyên nhân stall ở `axi_rs`; CPU0 nối thẳng vào bộ nhớ | `paper_exp/` |
+| `run_rb_stall.py` | số chu kỳ stall theo từng kênh AXI trên mọi bus của hai SoC | `paper_exp/rb_stall.txt` |
 | `run_fault_injection.py --jobs 8` | chèn 20 lỗi vào RTL | `fault_injection/` |
 | `run_sim_cost.py` | chi phí mô phỏng của từng thành phần, chạy khi máy rảnh | `simcost/summary.txt` |
 

@@ -1,0 +1,12 @@
+Stall cycles per AXI channel, seeds 1,2,3,4,5,6,7,8,9,10
+bus                          cycles       aw        w        b       ar        r      any  only_rb
+amba_soc_tb/cpu0              89835    20257    16425        0    10433        0    28011        0
+amba_soc_tb/cpu1              89835    20418    17018        0    10332        0    28177        0
+amba_soc_tb/axi_mem           89835        0     3565     3565        0     4000    10011     6446
+amba_xil_soc_tb/cpu0          45507     4355    20570        0     9298        0    28401        0
+amba_xil_soc_tb/axi_rs        45507    16365    22807        0    22327        0    37986        0
+amba_xil_soc_tb/axi_m00       45507        0     3044       37        0        0     3076       32
+amba_xil_soc_tb/axi_m01       45507    13417    18052        0    16551        0    27150        0
+amba_xil_soc_tb/axi_mem       45507        0     3044       37        0        0     3076       32
+amba_xil_soc_tb/dma_axi       45507        0     1651        0        0        0     1651        0
+amba_xil_soc_tb/apb_axi       45507     1591     1591        0     2000        0     3591        0
